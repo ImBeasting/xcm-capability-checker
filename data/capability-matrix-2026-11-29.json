@@ -1,0 +1,1164 @@
+[
+ {
+  "chain": "Acala",
+  "block": 12538691,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "ACA",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "Ajuna",
+  "block": 16435322,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "AJUN",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "AssetHubKusama",
+  "block": 24421870,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "KSM",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "AssetHubPaseo",
+  "block": 16380151,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "PAS",
+   "decimals": 10
+  }
+ },
+ {
+  "chain": "AssetHubPolkadot",
+  "block": 23761787,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "DOT",
+   "decimals": 10
+  }
+ },
+ {
+  "chain": "AssetHubWestend",
+  "block": 20011908,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "WND",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "Astar",
+  "block": 15696612,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "ASTR",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "Basilisk",
+  "block": 20192428,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "BSX",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "BifrostKusama",
+  "block": 16598458,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "BNC",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "BifrostPolkadot",
+  "block": 14880997,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "BNC",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "BridgeHubKusama",
+  "block": 9563421,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "KSM",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "BridgeHubPolkadot",
+  "block": 9055857,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "DOT",
+   "decimals": 10
+  }
+ },
+ {
+  "chain": "BridgeHubWestend",
+  "block": 13517295,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "WND",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "Centrifuge",
+  "block": 0,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": false,
+   "limited_reserve_transfer_assets": false,
+   "reserve_transfer_assets": false,
+   "limited_teleport_assets": false
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": false,
+    "registry": false
+   },
+   "XcmPaymentApi": {
+    "live": false,
+    "registry": false
+   }
+  },
+  "native": {
+   "symbol": "CFG",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "Collectives",
+  "block": 10226986,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "DOT",
+   "decimals": 10
+  }
+ },
+ {
+  "chain": "CollectivesWestend",
+  "block": 14239401,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "WND",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "CoretimeKusama",
+  "block": 6514834,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "KSM",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "CoretimePolkadot",
+  "block": 5600113,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "DOT",
+   "decimals": 10
+  }
+ },
+ {
+  "chain": "CoretimeWestend",
+  "block": 10846571,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "WND",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "Curio",
+  "block": 5836338,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "CGT",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "Darwinia",
+  "block": 14074456,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "RING",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "Encointer",
+  "block": 15797230,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "KSM",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "EnergyWebX",
+  "block": 7985855,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "EWT",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "EnergyWebXPaseo",
+  "block": 5271869,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "VT",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "Ethereum",
+  "error": "API is not initialized. Please call init() before using this method."
+ },
+ {
+  "chain": "EthereumTestnet",
+  "error": "API is not initialized. Please call init() before using this method."
+ },
+ {
+  "chain": "Heima",
+  "block": 11678712,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": false,
+    "registry": false
+   },
+   "XcmPaymentApi": {
+    "live": false,
+    "registry": false
+   }
+  },
+  "native": {
+   "symbol": "HEI",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "HeimaPaseo",
+  "block": 3217446,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": false,
+    "registry": false
+   },
+   "XcmPaymentApi": {
+    "live": false,
+    "registry": false
+   }
+  },
+  "native": {
+   "symbol": "HEI",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "Hydration",
+  "block": 17579565,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "HDX",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "HydrationPaseo",
+  "block": 2919025,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "HDX",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "Jamton",
+  "block": 4394896,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "DOTON",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "Karura",
+  "block": 12961454,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "KAR",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "Kusama",
+  "block": 36302991,
+  "pallet": "XcmPallet",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "KSM",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "Mythos",
+  "block": 12157787,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "MYTH",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "NeuroWeb",
+  "block": null,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": null,
+   "limited_reserve_transfer_assets": null,
+   "reserve_transfer_assets": null,
+   "limited_teleport_assets": null
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": null,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": null,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "NEURO",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "Paseo",
+  "block": 2154372,
+  "pallet": "XcmPallet",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "PAS",
+   "decimals": 10
+  }
+ },
+ {
+  "chain": "Peaq",
+  "block": 12572217,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": false,
+    "registry": false
+   },
+   "XcmPaymentApi": {
+    "live": false,
+    "registry": false
+   }
+  },
+  "native": {
+   "symbol": "PEAQ",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "Pendulum",
+  "block": 8089842,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": false,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": false,
+    "registry": false
+   },
+   "XcmPaymentApi": {
+    "live": false,
+    "registry": false
+   }
+  },
+  "native": {
+   "symbol": "PEN",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "Penpal",
+  "error": "overall timeout"
+ },
+ {
+  "chain": "PeopleKusama",
+  "block": 11760756,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "KSM",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "PeoplePaseo",
+  "block": 9603867,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "PAS",
+   "decimals": 10
+  }
+ },
+ {
+  "chain": "PeoplePolkadot",
+  "block": 12912987,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "DOT",
+   "decimals": 10
+  }
+ },
+ {
+  "chain": "PeopleWestend",
+  "block": 14532582,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "WND",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "Polkadot",
+  "block": 34089950,
+  "pallet": "XcmPallet",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "DOT",
+   "decimals": 10
+  }
+ },
+ {
+  "chain": "RobonomicsPolkadot",
+  "block": 6385513,
+  "pallet": "XcmPallet",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "XRT",
+   "decimals": 9
+  }
+ },
+ {
+  "chain": "Shiden",
+  "block": 16992735,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "SDN",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "Unique",
+  "block": 13620797,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "UNQ",
+   "decimals": 18
+  }
+ },
+ {
+  "chain": "Westend",
+  "block": 33958353,
+  "pallet": "XcmPallet",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "WND",
+   "decimals": 12
+  }
+ },
+ {
+  "chain": "Xode",
+  "block": 5651316,
+  "pallet": "PolkadotXcm",
+  "methods": {
+   "transfer_assets_using_type_and_then": true,
+   "limited_reserve_transfer_assets": true,
+   "reserve_transfer_assets": true,
+   "limited_teleport_assets": true
+  },
+  "runtime": {
+   "DryRunApi": {
+    "live": true,
+    "registry": true
+   },
+   "XcmPaymentApi": {
+    "live": true,
+    "registry": true
+   }
+  },
+  "native": {
+   "symbol": "XON",
+   "decimals": 12
+  }
+ }
+]
