@@ -159,11 +159,12 @@ const classify = (error) => {
 }
 
 // Per-call timeout: a stalled RPC fails this probe as unknown (?) instead of
-// hanging the whole run until the outer spawnSync kill.
+// hanging the whole run until the outer spawnSync kill. Applies to every
+// network call below: init, system properties, header, and each probe.
 const CALL_TIMEOUT_MS = 60000
-const withTimeout = (p) => Promise.race([
+const withTimeout = (p, ms = CALL_TIMEOUT_MS) => Promise.race([
   p,
-  new Promise((_, reject) => setTimeout(() => reject(new Error('probe timeout')), CALL_TIMEOUT_MS)),
+  new Promise((_, reject) => setTimeout(() => reject(new Error('probe timeout')), ms)),
 ])
 
 const probe = async (fn) => {
@@ -188,17 +189,18 @@ const out = {}
 for (const chain of chains) {
   const api = Builder().from(chain).api
   try {
-    await api.init(chain)
+    // Metadata fetch can be slow on cold chains; give init double the call timeout.
+    await withTimeout(api.init(chain), 120000)
     const pallet = api.hasPallet(chain, 'XcmPallet') ? 'XcmPallet' : 'PolkadotXcm'
-    // System properties are cosmetic in the gate; a failure here must not
-    // sink the whole chain row.
+    // System properties are cosmetic in the gate; a failure or stall here must
+    // not sink the whole chain row.
     let props = null
     try {
-      props = await api.getSystemProperties()
+      props = await withTimeout(api.getSystemProperties())
     } catch {}
     let block = null
     try {
-      const header = await api.rpc.chain.getHeader()
+      const header = await withTimeout(api.rpc.chain.getHeader())
       block = header.number.toNumber()
     } catch {}
     const entry = {
@@ -283,9 +285,12 @@ const checkChain = (chain) => {
   const key = chain.toLowerCase();
   const entry = (mode === 'live' ? live.byName : offline.byName).get(key);
   if (!entry) {
+    // A chain name the data source does not know is an input error (typo or
+    // unsupported chain), not a capability verdict: exit 2, not 1.
     return {
       chain,
       found: false,
+      error: true,
       verdict: 'FAIL',
       gaps: [`chain not in ${mode === 'live' ? 'live probe results' : path.basename(matrixPath)}`],
       cells: {},

@@ -39,7 +39,8 @@ Inputs:
 
 Outputs: `verdict` (`pass`/`fail`) and `table` (the markdown pass/fail table). The table is also
 written to the job summary. Exit code is 1 when a chain lacks a requested capability, 2 on a
-usage or setup error (unknown input token, or a chain that could not be probed).
+usage or setup error: an unknown input token (including a chain name the matrix does not know),
+or a chain that could not be probed.
 
 Example output:
 

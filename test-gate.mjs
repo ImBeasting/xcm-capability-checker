@@ -94,11 +94,17 @@ test('fail-on-gap=false reports the gap but exits 0', () => {
   assert(written.includes('table<<XCM_CI_GATE_EOF'), 'GITHUB_OUTPUT missing table');
 });
 
-// 6. unknown chain fails loudly
-test('unknown chain exits 1 with "not in matrix"', () => {
+// 6. unknown chain is an input error
+test('unknown chain exits 2 as an input error', () => {
   const r = run({ INPUT_CHAINS: 'NoSuchChain' });
-  assert(r.status === 1, `expected exit 1, got ${r.status}\n${r.stdout}`);
+  assert(r.status === 2, `expected exit 2, got ${r.status}\n${r.stdout}`);
   assert(r.stdout.includes('chain not in'), 'missing not-in-matrix gap');
+});
+
+// 6b. typo in a real chain name is the same input error
+test('chain typo (Hydratoin) exits 2', () => {
+  const r = run({ INPUT_CHAINS: 'Hydratoin' });
+  assert(r.status === 2, `expected exit 2, got ${r.status}\n${r.stdout}`);
 });
 
 // 7. method subset: Pendulum passes on a method it has

@@ -43,7 +43,7 @@ const RULES = [
           // Ownership transfer means the clone is returned as a value or property.
           // A clone passed as a call argument in a return expression is not transferred.
           const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          const prop = new RegExp(`(?:^|[{,\\s])${escaped}\\s*(?:,|:|\\}|$)`, 'm');
+          const prop = new RegExp(`(?:^|[{,\\s])${escaped}\\s*(?:,|:|\\}|;|$)`, 'm');
           if (prop.test(tail.slice(ret, ret + 15).join('\n'))) return null;
         }
       }
@@ -235,6 +235,14 @@ function selftest() {
       'if (JSON.stringify(a) === JSON.stringify(b)) {}'
     ].join('\n')
   );
+  fs.writeFileSync(
+    path.join(dir, 'owned.ts'),
+    [
+      'const destApi = api.clone();',
+      'await destApi.init(destination);',
+      'return destApi;'
+    ].join('\n')
+  );
   const res = scan(dir);
   const ids = new Set(res.findings.map(f => f.rule));
   const expected = [
@@ -249,6 +257,13 @@ function selftest() {
   const missing = expected.filter(id => !ids.has(id));
   if (missing.length) {
     console.error('selftest FAILED, missing:', missing.join(', '));
+    process.exit(1);
+  }
+  // The ownership-transfer fixture must come back completely clean:
+  // `return destApi;` is an ownership transfer, not a leak.
+  const owned = res.findings.filter(f => f.file === 'owned.ts');
+  if (owned.length) {
+    console.error('selftest FAILED, owned.ts should be clean:', owned.map(f => f.rule).join(', '));
     process.exit(1);
   }
   fs.rmSync(dir, { recursive: true, force: true });
