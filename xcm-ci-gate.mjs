@@ -389,6 +389,9 @@ if (process.env.GITHUB_OUTPUT) {
   );
 }
 
-if (hadProbeError && failOnGap) process.exit(2);
+// Setup/input errors (unknown chain, unprobeable chain, matrix error row)
+// exit 2 unconditionally: fail-on-gap=false suppresses capability gaps
+// (exit 1) only, never input or probe errors.
+if (hadProbeError) process.exit(2);
 if (verdict === 'fail' && failOnGap) process.exit(1);
 process.exit(0);

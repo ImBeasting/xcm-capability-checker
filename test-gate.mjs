@@ -107,6 +107,13 @@ test('chain typo (Hydratoin) exits 2', () => {
   assert(r.status === 2, `expected exit 2, got ${r.status}\n${r.stdout}`);
 });
 
+// 6c. report-only mode suppresses capability gaps, not input errors
+test('fail-on-gap=false still exits 2 on a chain typo', () => {
+  const r = run({ INPUT_CHAINS: 'Hydratoin', INPUT_FAIL_ON_GAP: 'false' });
+  assert(r.status === 2, `expected exit 2, got ${r.status}\n${r.stdout}`);
+  assert(r.stdout.includes('chain not in'), 'missing not-in-matrix detail');
+});
+
 // 7. method subset: Pendulum passes on a method it has
 test('methods subset: Pendulum + reserve_transfer_assets exits 0', () => {
   const r = run({ INPUT_CHAINS: 'Pendulum', INPUT_METHODS: 'reserve_transfer_assets', INPUT_RUNTIME_APIS: 'none' });
