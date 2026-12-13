@@ -1,0 +1,70 @@
+name: 'XCM CI Gate'
+description: 'Fail the build when a target chain lacks the XCM transfer methods or runtime APIs your integration needs. Offline matrix mode or live probe.'
+author: 'ImBeasting'
+
+branding:
+  icon: 'check-circle'
+  color: 'purple'
+
+inputs:
+  chains:
+    description: 'Target chains, space or comma separated, e.g. "Hydration Peaq" or "Hydration,Peaq". Case-insensitive.'
+    required: true
+  methods:
+    description: 'Transfer methods to check (space or comma separated). Default: all four SDK transfer methods.'
+    required: false
+    default: ''
+  runtime-apis:
+    description: 'Runtime APIs to check. Default "DryRunApi XcmPaymentApi". Set to "none" to skip.'
+    required: false
+    default: 'DryRunApi XcmPaymentApi'
+  mode:
+    description: 'offline (default): read the dated capability matrix bundled with this action. live: probe chains via @paraspell/sdk (installs the SDK).'
+    required: false
+    default: 'offline'
+  matrix:
+    description: 'Optional path to a capability matrix JSON (offline mode). Default: the matrix bundled with this action.'
+    required: false
+    default: ''
+  repo-path:
+    description: 'Repo path scanned by the optional static scanner step. Default: the workspace root.'
+    required: false
+    default: '.'
+  run-scanner:
+    description: 'true to also run the static XCM scanner (scanner/xcm-audit.js) over repo-path as a second step.'
+    required: false
+    default: 'false'
+  fail-on-gap:
+    description: 'true (default): fail the step when a chain lacks a requested capability. false: report only.'
+    required: false
+    default: 'true'
+
+outputs:
+  verdict:
+    description: 'pass or fail'
+    value: ''
+  table:
+    description: 'Markdown pass/fail table'
+    value: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: 'Check chain capabilities'
+      id: gate
+      shell: bash
+      env:
+        INPUT_CHAINS: ${{ inputs.chains }}
+        INPUT_METHODS: ${{ inputs.methods }}
+        INPUT_RUNTIME_APIS: ${{ inputs.runtime-apis }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_MATRIX: ${{ inputs.matrix }}
+        INPUT_FAIL_ON_GAP: ${{ inputs.fail-on-gap }}
+      run: node "${{ github.action_path }}/xcm-ci-gate.mjs"
+
+    - name: 'Static XCM scanner (optional)'
+      if: ${{ inputs.run-scanner == 'true' }}
+      shell: bash
+      env:
+        INPUT_REPO_PATH: ${{ inputs.repo-path }}
+      run: node "${{ github.action_path }}/scanner/xcm-audit.js" "$INPUT_REPO_PATH"

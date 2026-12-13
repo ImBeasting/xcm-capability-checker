@@ -7,6 +7,62 @@ A chain can accept a connection and still have no way to build the transfer you 
 the four transfer methods the SDK can call and the two runtime APIs it prefers, so the gap is visible
 before an integration is built.
 
+## GitHub Action: XCM CI Gate
+
+`action.yml` wraps the checker as a pre-merge gate: fail the build when a target chain lacks the XCM
+method or runtime API the integration needs. Default mode is offline — it reads the dated capability
+matrix in `data/` and needs no network and no dependencies.
+
+```yaml
+- uses: ImBeasting/xcm-capability-checker@v1.0.0
+  with:
+    chains: Hydration Peaq        # target chains, space or comma separated
+    # methods: reserve_transfer_assets limited_teleport_assets  # default: all four
+    # runtime-apis: DryRunApi XcmPaymentApi                     # default: both, "none" to skip
+    # mode: offline               # offline (default) or live
+    # run-scanner: 'true'         # also run the static scanner over the repo
+```
+
+Inputs:
+
+| Input | Default | Meaning |
+|---|---|---|
+| `chains` | required | Target chains to check, space or comma separated, case-insensitive. |
+| `methods` | all four | Transfer methods to check: `transfer_assets_using_type_and_then`, `limited_reserve_transfer_assets`, `reserve_transfer_assets`, `limited_teleport_assets`. |
+| `runtime-apis` | `DryRunApi XcmPaymentApi` | Runtime APIs to check; `none` skips them. |
+| `mode` | `offline` | `offline` reads the bundled matrix JSON; `live` installs `@paraspell/sdk` and probes the chains. |
+| `matrix` | bundled 2026-11-29 matrix | Path to another matrix JSON (offline mode). |
+| `repo-path` | `.` | Repo path for the optional scanner step. |
+| `run-scanner` | `false` | `true` runs `scanner/xcm-audit.js` over `repo-path` as a second step. |
+| `fail-on-gap` | `true` | `false` reports gaps without failing the build. |
+
+Outputs: `verdict` (`pass`/`fail`) and `table` (the markdown pass/fail table). The table is also
+written to the job summary. Exit code is 1 when a chain lacks a requested capability.
+
+Example output:
+
+```
+| Chain | Pallet | type-and-then | lim-reserve | reserve | lim-teleport | DryRunApi | XcmPaymentApi | Result |
+|---|---|---|---|---|---|---|---|---|
+| Hydration | PolkadotXcm | yes | yes | yes | yes | yes | yes | PASS |
+| Peaq | PolkadotXcm | yes | yes | yes | yes | no (live no, registry no) | no (live no, registry no) | FAIL |
+
+Gaps:
+- Peaq: DryRunApi live=no registry=no; XcmPaymentApi live=no registry=no
+```
+
+The static scanner (`scanner/xcm-audit.js`) is a second, optional step in the same action. It reads
+code patterns, not chain capabilities: clone leaks, slippage, number-on-money, swallowed errors.
+Findings are candidates for manual review, not proof.
+
+Local usage without CI:
+
+```
+node xcm-ci-gate.mjs --chains "Hydration Peaq"          # offline, exit 1 on gaps
+node xcm-ci-gate.mjs --chains Hydration --mode live     # live probe via @paraspell/sdk
+node test-gate.mjs                                      # run the test suite
+```
+
 ## Usage
 
 ```

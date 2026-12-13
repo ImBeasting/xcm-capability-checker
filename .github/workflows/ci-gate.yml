@@ -1,0 +1,39 @@
+name: XCM CI Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # Strict gate: every requested chain must expose every requested capability.
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          chains: Hydration Acala
+          run-scanner: 'true'
+
+  # Report-only job: known-gap chains, table lands in the job summary, run stays green.
+  gate-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          chains: Peaq Pendulum Heima
+          fail-on-gap: 'false'
+
+  # Live probe: proves the optional @paraspell/sdk mode works on a runner.
+  gate-live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          chains: Hydration
+          mode: live
+          runtime-apis: DryRunApi
