@@ -14,7 +14,7 @@ method or runtime API the integration needs. Default mode is offline — it read
 matrix in `data/` and needs no network and no dependencies.
 
 ```yaml
-- uses: ImBeasting/xcm-capability-checker@v1.0.3
+- uses: ImBeasting/xcm-capability-checker@v1.0.4
   with:
     chains: Hydration Peaq        # target chains, space or comma separated
     # methods: reserve_transfer_assets limited_teleport_assets  # default: all four
