@@ -58,8 +58,8 @@ The static scanner (`scanner/xcm-audit.js`) is a second, optional step in the sa
 code patterns, not chain capabilities: clone leaks, slippage, number-on-money, swallowed errors.
 Findings are candidates for manual review, not proof.
 
-Running this in production and hit a real gap? The same checks are the core of the paid XCM
-preflight pack ($49) and a code-level XCM review ($250-750):
+Running this in production and hit a real gap? The capability check is also part of the paid XCM
+preflight pack ($49); a code-level XCM review runs $250-750:
 https://tylerwoods5.gumroad.com/l/xcm-preflight-pack
 
 Local usage without CI:
