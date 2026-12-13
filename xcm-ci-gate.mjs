@@ -116,7 +116,7 @@ const PROBE_SCRIPT = `
 import { Builder } from '@paraspell/sdk'
 
 const METHODS = ${JSON.stringify(ALL_METHODS)}
-const RUNTIME_APIS = ${JSON.stringify(DEFAULT_RUNTIME_APIS)}
+const RUNTIME_APIS = [['DryRunApi', 'dry_run_call'], ['XcmPaymentApi', 'query_xcm_weight']]
 
 const classify = (error) => {
   const msg = error instanceof Error ? error.message : String(error)
@@ -183,6 +183,7 @@ for (const chain of chains) {
   }
 }
 console.log(JSON.stringify(out))
+process.exit(0)
 `;
 
 const runLive = () => {
