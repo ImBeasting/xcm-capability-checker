@@ -31,6 +31,7 @@ Inputs:
 | `methods` | all four | Transfer methods to check: `transfer_assets_using_type_and_then`, `limited_reserve_transfer_assets`, `reserve_transfer_assets`, `limited_teleport_assets`. |
 | `runtime-apis` | `DryRunApi XcmPaymentApi` | Runtime APIs to check; `none` skips them. |
 | `mode` | `offline` | `offline` reads the bundled matrix JSON; `live` installs `@paraspell/sdk` and probes the chains. |
+| `sdk-version` | `14.4.4` | Live mode only: the exact `@paraspell/sdk` version to install. The default is the version the bundled matrix was probed with. |
 | `matrix` | bundled 2026-11-29 matrix | Path to another matrix JSON (offline mode). |
 | `repo-path` | `.` | Repo path for the optional scanner step. |
 | `run-scanner` | `false` | `true` runs `scanner/xcm-audit.js` over `repo-path` as a second step. |

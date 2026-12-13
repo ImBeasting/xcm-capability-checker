@@ -22,6 +22,10 @@ inputs:
     description: 'offline (default): read the dated capability matrix bundled with this action. live: probe chains via @paraspell/sdk (installs the SDK).'
     required: false
     default: 'offline'
+  sdk-version:
+    description: 'live mode only: the @paraspell/sdk version to install. Default matches the version the bundled matrix was probed with.'
+    required: false
+    default: '14.4.4'
   matrix:
     description: 'Optional path to a capability matrix JSON (offline mode). Default: the matrix bundled with this action.'
     required: false
@@ -58,6 +62,7 @@ runs:
         INPUT_METHODS: ${{ inputs.methods }}
         INPUT_RUNTIME_APIS: ${{ inputs.runtime-apis }}
         INPUT_MODE: ${{ inputs.mode }}
+        INPUT_SDK_VERSION: ${{ inputs.sdk-version }}
         INPUT_MATRIX: ${{ inputs.matrix }}
         INPUT_FAIL_ON_GAP: ${{ inputs.fail-on-gap }}
       run: node "${{ github.action_path }}/xcm-ci-gate.mjs"

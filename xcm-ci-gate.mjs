@@ -12,6 +12,7 @@
 //   --methods / INPUT_METHODS               optional; default: the four SDK transfer methods
 //   --runtime-apis / INPUT_RUNTIME_APIS     optional; default: DryRunApi XcmPaymentApi
 //   --mode / INPUT_MODE                     offline | live
+//   --sdk-version / INPUT_SDK_VERSION       live mode only; @paraspell/sdk version to install
 //   --matrix / INPUT_MATRIX                 optional matrix JSON path (offline mode)
 //   --fail-on-gap / INPUT_FAIL_ON_GAP       true (default) | false
 //
@@ -63,6 +64,9 @@ const methodsRaw = pick('methods', 'METHODS');
 const runtimeRaw = pick('runtime-apis', 'RUNTIME_APIS');
 const matrixPath = pick('matrix', 'MATRIX') || DEFAULT_MATRIX;
 const failOnGapRaw = pick('fail-on-gap', 'FAIL_ON_GAP');
+// Live mode installs this exact SDK version; the default matches the version
+// the bundled matrix was probed with, so live and offline agree.
+const sdkVersion = pick('sdk-version', 'SDK_VERSION') || '14.4.4';
 
 const splitList = (s) => s.split(/[\s,]+/).filter(Boolean);
 const chains = chainsRaw ? splitList(chainsRaw) : [];
@@ -185,8 +189,8 @@ const runLive = () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'xcm-ci-gate-'));
   fs.writeFileSync(path.join(tmp, 'package.json'), JSON.stringify({ name: 'xcm-ci-gate-live', private: true, type: 'module' }));
   fs.writeFileSync(path.join(tmp, 'probe.mjs'), PROBE_SCRIPT);
-  console.error(`[xcm-ci-gate] installing @paraspell/sdk in ${tmp} ...`);
-  const install = spawnSync('npm', ['install', '--no-fund', '--no-audit', '--loglevel=error', '@paraspell/sdk'], {
+  console.error(`[xcm-ci-gate] installing @paraspell/sdk@${sdkVersion} in ${tmp} ...`);
+  const install = spawnSync('npm', ['install', '--no-fund', '--no-audit', '--loglevel=error', `@paraspell/sdk@${sdkVersion}`], {
     cwd: tmp,
     encoding: 'utf8',
     timeout: 300_000,
