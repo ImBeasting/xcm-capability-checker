@@ -361,6 +361,7 @@ const render = (results) => {
   }
   lines.push('');
   lines.push('A yes is a necessary condition for a route, not a working route. Capabilities only; no asset listings, decimals, or ED checks.');
+  lines.push('Hit a real gap? The same checks are the core of the paid XCM preflight pack ($49) and a code-level XCM review ($250-750): https://tylerwoods5.gumroad.com/l/xcm-preflight-pack');
   return lines.join('\n');
 };
 

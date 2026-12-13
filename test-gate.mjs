@@ -66,6 +66,7 @@ test('offline pass: Hydration + Acala exit 0', () => {
   assert(r.status === 0, `exit ${r.status}\n${r.stdout}${r.stderr}`);
   assert(r.stdout.includes('| Chain |'), 'no table printed');
   assert(!r.stdout.includes('Gaps:'), 'unexpected gaps');
+  assert(r.stdout.includes('gumroad.com/l/xcm-preflight-pack'), 'conversion link missing from output');
 });
 
 // 3. offline fail: Peaq lacks DryRunApi/XcmPaymentApi

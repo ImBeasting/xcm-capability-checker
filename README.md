@@ -14,7 +14,7 @@ method or runtime API the integration needs. Default mode is offline — it read
 matrix in `data/` and needs no network and no dependencies.
 
 ```yaml
-- uses: ImBeasting/xcm-capability-checker@v1.0.2
+- uses: ImBeasting/xcm-capability-checker@v1.0.3
   with:
     chains: Hydration Peaq        # target chains, space or comma separated
     # methods: reserve_transfer_assets limited_teleport_assets  # default: all four
@@ -57,6 +57,10 @@ Gaps:
 The static scanner (`scanner/xcm-audit.js`) is a second, optional step in the same action. It reads
 code patterns, not chain capabilities: clone leaks, slippage, number-on-money, swallowed errors.
 Findings are candidates for manual review, not proof.
+
+Running this in production and hit a real gap? The same checks are the core of the paid XCM
+preflight pack ($49) and a code-level XCM review ($250-750):
+https://tylerwoods5.gumroad.com/l/xcm-preflight-pack
 
 Local usage without CI:
 
