@@ -14,7 +14,7 @@ method or runtime API the integration needs. Default mode is offline — it read
 matrix in `data/` and needs no network and no dependencies.
 
 ```yaml
-- uses: ImBeasting/xcm-capability-checker@v1.0.0
+- uses: ImBeasting/xcm-capability-checker@v1.0.2
   with:
     chains: Hydration Peaq        # target chains, space or comma separated
     # methods: reserve_transfer_assets limited_teleport_assets  # default: all four
@@ -38,7 +38,8 @@ Inputs:
 | `fail-on-gap` | `true` | `false` reports gaps without failing the build. |
 
 Outputs: `verdict` (`pass`/`fail`) and `table` (the markdown pass/fail table). The table is also
-written to the job summary. Exit code is 1 when a chain lacks a requested capability.
+written to the job summary. Exit code is 1 when a chain lacks a requested capability, 2 on a
+usage or setup error (unknown input token, or a chain that could not be probed).
 
 Example output:
 

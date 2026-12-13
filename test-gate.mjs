@@ -48,11 +48,13 @@ const tmpOut = () => {
 };
 
 // 1. action.yml structure + YAML validity
-test('action.yml parses and declares the required inputs', () => {
+test('action.yml parses, declares the required inputs, and maps outputs', () => {
   const text = fs.readFileSync(path.join(HERE, 'action.yml'), 'utf8');
   assert(text.includes("using: 'composite'"), 'not a composite action');
   assert(text.includes('xcm-ci-gate.mjs'), 'does not run xcm-ci-gate.mjs');
   assert(/chains:\n\s+description:[^\n]*\n\s+required: true/.test(text), 'chains input not required');
+  assert(text.includes('value: ${{ steps.gate.outputs.verdict }}'), 'verdict output not mapped from the gate step');
+  assert(text.includes('value: ${{ steps.gate.outputs.table }}'), 'table output not mapped from the gate step');
   const py = spawnSync('python3', ['-c', 'import sys, yaml; yaml.safe_load(open(sys.argv[1])); print("yaml ok")', path.join(HERE, 'action.yml')], { encoding: 'utf8' });
   if (py.status === 0) assert(py.stdout.includes('yaml ok'), 'yaml.safe_load failed');
   else console.log('     (python3/yaml unavailable, skipped full YAML parse)');
@@ -119,6 +121,30 @@ test('custom matrix: the 2026-10-29 matrix works too', () => {
   assert(r.stdout.includes('capability-matrix-2026-10-29.json'), 'header does not name the matrix file');
 });
 
+// 9b. runtime-apis validation: unknown token is an input error, not a gap
+test('unknown runtime API exits 2', () => {
+  const r = run({ INPUT_CHAINS: 'Hydration', INPUT_RUNTIME_APIS: 'XcmPaymentAPI' });
+  assert(r.status === 2, `expected exit 2, got ${r.status}\n${r.stdout}${r.stderr}`);
+  assert(r.stderr.includes('unknown runtime API'), 'missing input-error message');
+});
+
+// 9c. matrix entries with a probe error are setup errors (exit 2), not capability gaps
+test('matrix probe-error entry (Penpal) exits 2', () => {
+  const r = run({ INPUT_CHAINS: 'Penpal' });
+  assert(r.status === 2, `expected exit 2, got ${r.status}\n${r.stdout}`);
+  assert(r.stdout.includes('probe error'), 'missing probe-error detail');
+});
+
+// 9d. scanner catches same-line empty catches
+test('scanner flags `} catch {}` on one line', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xcm-gate-catch-'));
+  fs.writeFileSync(path.join(dir, 'one-line.ts'), 'const a = 1;\ntry { a() } catch {}\nconst b = 2; try { b() } catch (e) {}\n');
+  const r = spawnSync(process.execPath, [SCANNER, dir], { encoding: 'utf8', timeout: 120_000 });
+  assert(r.status === 0, `exit ${r.status}: ${r.stderr}`);
+  const hits = (r.stdout.match(/swallowed-error/g) || []).length;
+  assert(hits >= 2, `expected 2 same-line swallowed-error findings, got ${hits}\n${r.stdout}`);
+});
+
 // 10. step summary written
 test('GITHUB_STEP_SUMMARY receives the markdown table', () => {
   const summary = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'xcm-gate-sum-')), 'summary.md');
@@ -149,6 +175,11 @@ if (process.argv.includes('--live')) {
     assert(r.status === 0, `exit ${r.status}\n${r.stdout}\n${r.stderr}`);
     assert(r.stdout.includes('live probe'), 'header does not say live probe');
     assert(r.stdout.includes('| Hydration |'), 'no Hydration row');
+  });
+  test('live probe: lowercase input is canonicalized against the matrix', () => {
+    const r = run({ INPUT_CHAINS: 'hydration', INPUT_MODE: 'live', INPUT_RUNTIME_APIS: 'DryRunApi' });
+    assert(r.status === 0, `exit ${r.status}\n${r.stdout}\n${r.stderr}`);
+    assert(r.stdout.includes('| Hydration |'), 'canonical chain name missing from table');
   });
   test('live probe: Peaq fails on XcmPaymentApi', () => {
     const r = run({ INPUT_CHAINS: 'Peaq', INPUT_MODE: 'live', INPUT_METHODS: '', INPUT_RUNTIME_APIS: 'XcmPaymentApi' });

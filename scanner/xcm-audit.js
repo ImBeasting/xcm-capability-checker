@@ -99,7 +99,10 @@ const RULES = [
     message: 'Empty catch — a failed fee/balance/weight lookup can become a silent zero',
     reference: 'CHECKLIST §2/§8; ParaSpell #2216/#2247',
     test: (lines, i) => {
-      if (!/catch\s*(\([^)]*\))?\s*\{\s*$/.test(lines[i])) return null;
+      const l = lines[i];
+      // Same-line empty block: `} catch {}` or `} catch (e) {}`.
+      if (/catch\s*(\([^)]*\))?\s*\{\s*\}/.test(l)) return 'empty catch block (same line)';
+      if (!/catch\s*(\([^)]*\))?\s*\{\s*$/.test(l)) return null;
       for (let j = i + 1; j < Math.min(i + 4, lines.length); j++) {
         const t = lines[j].trim();
         if (!t) continue;
@@ -227,6 +230,7 @@ function selftest() {
       'async getAmountOut(opts) { return 1n; }',
       'try { x() } catch {',
       '}',
+      'const z = 1; try { z() } catch {}',
       'const hit = assets.find(a => a.id === id);',
       'if (JSON.stringify(a) === JSON.stringify(b)) {}'
     ].join('\n')

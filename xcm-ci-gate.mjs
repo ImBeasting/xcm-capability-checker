@@ -25,6 +25,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Use the npm that ships with the running node, not whatever npm is first on
+// PATH — machines with several node installs can otherwise resolve a broken one.
+const NPM_BIN = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_MATRIX = path.join(HERE, 'data', 'capability-matrix-2026-11-29.json');
 
@@ -88,6 +92,12 @@ if (unknownMethods.length) {
   console.error(`unknown transfer method(s): ${unknownMethods.join(', ')}; known: ${ALL_METHODS.join(', ')}`);
   process.exit(2);
 }
+const KNOWN_RUNTIME_APIS = ['DryRunApi', 'XcmPaymentApi'];
+const unknownApis = runtimeApis.filter((a) => !KNOWN_RUNTIME_APIS.includes(a));
+if (unknownApis.length) {
+  console.error(`unknown runtime API(s): ${unknownApis.join(', ')}; known: ${KNOWN_RUNTIME_APIS.join(', ')}`);
+  process.exit(2);
+}
 
 // ---------------------------------------------------------------- offline
 
@@ -110,6 +120,29 @@ const loadMatrix = () => {
   return { raw, byName };
 };
 
+// Lenient matrix load used only to canonicalize chain names for live mode.
+// The SDK resolves chain names case-sensitively; the matrix carries the
+// registered spellings. Unreadable matrix or unknown names fall through.
+const loadNames = () => {
+  try {
+    const raw = JSON.parse(fs.readFileSync(matrixPath, 'utf8'));
+    if (!Array.isArray(raw)) return new Map();
+    const byName = new Map();
+    for (const entry of raw) {
+      if (entry && typeof entry.chain === 'string') byName.set(entry.chain.toLowerCase(), entry);
+    }
+    return byName;
+  } catch {
+    return new Map();
+  }
+};
+
+const canonicalChains = (input) => {
+  if (mode !== 'live') return input;
+  const names = loadNames();
+  return input.map((c) => names.get(c.toLowerCase())?.chain ?? c);
+};
+
 // ---------------------------------------------------------------- live
 
 const PROBE_SCRIPT = `
@@ -125,16 +158,24 @@ const classify = (error) => {
   return null
 }
 
+// Per-call timeout: a stalled RPC fails this probe as unknown (?) instead of
+// hanging the whole run until the outer spawnSync kill.
+const CALL_TIMEOUT_MS = 60000
+const withTimeout = (p) => Promise.race([
+  p,
+  new Promise((_, reject) => setTimeout(() => reject(new Error('probe timeout')), CALL_TIMEOUT_MS)),
+])
+
 const probe = async (fn) => {
   try {
-    await fn()
+    await withTimeout(fn())
     return true
   } catch (e) {
     const first = classify(e)
     if (first !== null) return first
     await new Promise((r) => setTimeout(r, 1500))
     try {
-      await fn()
+      await withTimeout(fn())
       return true
     } catch (e2) {
       return classify(e2)
@@ -149,13 +190,19 @@ for (const chain of chains) {
   try {
     await api.init(chain)
     const pallet = api.hasPallet(chain, 'XcmPallet') ? 'XcmPallet' : 'PolkadotXcm'
-    const props = await api.getSystemProperties()
+    // System properties are cosmetic in the gate; a failure here must not
+    // sink the whole chain row.
+    let props = null
+    try {
+      props = await api.getSystemProperties()
+    } catch {}
     let block = null
     try {
       const header = await api.rpc.chain.getHeader()
       block = header.number.toNumber()
     } catch {}
     const entry = {
+      chain,
       pallet,
       block,
       native: { symbol: props?.tokenSymbol ?? null, decimals: props?.tokenDecimals ?? null },
@@ -186,26 +233,33 @@ console.log(JSON.stringify(out))
 process.exit(0)
 `;
 
-const runLive = () => {
+const runLive = (probeChains) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'xcm-ci-gate-'));
   fs.writeFileSync(path.join(tmp, 'package.json'), JSON.stringify({ name: 'xcm-ci-gate-live', private: true, type: 'module' }));
   fs.writeFileSync(path.join(tmp, 'probe.mjs'), PROBE_SCRIPT);
   console.error(`[xcm-ci-gate] installing @paraspell/sdk@${sdkVersion} in ${tmp} ...`);
-  const install = spawnSync('npm', ['install', '--no-fund', '--no-audit', '--loglevel=error', `@paraspell/sdk@${sdkVersion}`], {
-    cwd: tmp,
-    encoding: 'utf8',
-    timeout: 300_000,
-  });
+  // Prefer the npm-cli.js shipped with the running node; the npm on PATH can
+  // belong to a different (even broken) node install. Prepend the running
+  // node's bin dir to PATH so package lifecycle scripts (`sh -c node ...`)
+  // resolve the same node.
+  const npmCli = path.join(path.dirname(process.execPath), '..', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js');
+  const installArgs = ['install', '--no-fund', '--no-audit', '--loglevel=error', `@paraspell/sdk@${sdkVersion}`];
+  const childEnv = { ...process.env, PATH: `${path.dirname(process.execPath)}${path.delimiter}${process.env.PATH ?? ''}` };
+  const install = fs.existsSync(npmCli)
+    ? spawnSync(process.execPath, [npmCli, ...installArgs], { cwd: tmp, encoding: 'utf8', timeout: 300_000, env: childEnv })
+    : spawnSync(NPM_BIN, installArgs, { cwd: tmp, encoding: 'utf8', timeout: 300_000, env: childEnv });
   if (install.status !== 0) {
     console.error(`[xcm-ci-gate] npm install failed:\n${install.stderr || install.stdout}`);
     process.exit(2);
   }
-  console.error(`[xcm-ci-gate] probing ${chains.length} chain(s) ...`);
+  console.error(`[xcm-ci-gate] probing ${probeChains.length} chain(s) ...`);
+  // Budget: install buffer + per-chain worst case (6 probes x (60s call + 1.5s retry)), capped.
+  const spawnTimeout = Math.min(3_600_000, (180 + probeChains.length * 800) * 1000);
   const run = spawnSync(process.execPath, ['probe.mjs'], {
     cwd: tmp,
     encoding: 'utf8',
-    timeout: 900_000,
-    env: { ...process.env, GATE_CHAINS: JSON.stringify(chains) },
+    timeout: spawnTimeout,
+    env: { ...process.env, GATE_CHAINS: JSON.stringify(probeChains) },
   });
   if (run.status !== 0) {
     console.error(`[xcm-ci-gate] probe failed:\n${run.stderr || run.stdout}`);
@@ -242,6 +296,7 @@ const checkChain = (chain) => {
       chain: entry.chain || chain,
       pallet: null,
       found: true,
+      error: true,
       verdict: 'FAIL',
       gaps: [`probe error: ${entry.error}`],
       cells: {},
@@ -251,7 +306,7 @@ const checkChain = (chain) => {
   const gaps = [];
   for (const m of methods) {
     const v = entry.methods?.[m];
-    cells[m] = v === true ? 'yes' : v === false ? 'no' : 'absent';
+    cells[m] = v === true ? 'yes' : v === false ? 'no' : '?';
     if (v !== true) gaps.push(`${m} = ${cells[m]}`);
   }
   for (const name of runtimeApis) {
@@ -308,12 +363,14 @@ const render = (results) => {
 
 let offline = null;
 let live = null;
-if (mode === 'live') live = runLive();
+if (mode === 'live') live = runLive(canonicalChains(chains));
 else offline = loadMatrix();
 
 const results = chains.map(checkChain);
 const report = render(results);
 const verdict = results.every((r) => r.verdict === 'PASS') ? 'pass' : 'fail';
+// A chain that could not be probed is a setup error, not a capability verdict.
+const hadProbeError = results.some((r) => r.error);
 
 console.log(report);
 
@@ -327,5 +384,6 @@ if (process.env.GITHUB_OUTPUT) {
   );
 }
 
+if (hadProbeError && failOnGap) process.exit(2);
 if (verdict === 'fail' && failOnGap) process.exit(1);
 process.exit(0);

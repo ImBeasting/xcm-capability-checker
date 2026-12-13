@@ -46,10 +46,10 @@ inputs:
 outputs:
   verdict:
     description: 'pass or fail'
-    value: ''
+    value: ${{ steps.gate.outputs.verdict }}
   table:
     description: 'Markdown pass/fail table'
-    value: ''
+    value: ${{ steps.gate.outputs.table }}
 
 runs:
   using: 'composite'
