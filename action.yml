@@ -1,5 +1,5 @@
 name: 'XCM CI Gate'
-description: 'Fail the build when a target chain lacks the XCM transfer methods or runtime APIs your integration needs. Offline matrix mode or live probe.'
+description: 'Fail the build when a chain lacks the XCM methods or runtime APIs your integration needs. Offline matrix or live probe.'
 author: 'ImBeasting'
 
 branding:
